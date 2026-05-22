@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vivek Mali | Assistant Professor & Programmer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+      background:#050816;
+      color:white;
+      overflow-x:hidden;
+    }
+
+    body::-webkit-scrollbar{
+      width:8px;
+    }
+
+    body::-webkit-scrollbar-thumb{
+      background:#7f5af0;
+      border-radius:10px;
+    }
+
+    section{
+      min-height:100vh;
+      padding:90px 10%;
+    }
+
+    /* Navbar */
+    nav{
+      position:fixed;
+      width:100%;
+      top:0;
+      left:0;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:20px 10%;
+      background:rgba(5,8,22,0.8);
+      backdrop-filter:blur(10px);
+      z-index:1000;
+      border-bottom:1px solid rgba(255,255,255,0.08);
+    }
+
+    nav h2{
+      color:#fff;
+      font-size:1.5rem;
+      letter-spacing:1px;
+    }
+
+    nav ul{
+      display:flex;
+      list-style:none;
+      gap:30px;
+    }
+
+    nav ul li a{
+      text-decoration:none;
+      color:#fff;
+      font-size:1rem;
+      transition:0.3s ease;
+      position:relative;
+    }
+
+    nav ul li a::after{
+      content:'';
+      position:absolute;
+      left:0;
+      bottom:-5px;
+      width:0%;
+      height:2px;
+      background:#00f5ff;
+      transition:0.3s;
+    }
+
+    nav ul li a:hover::after{
+      width:100%;
+    }
+
+    nav ul li a:hover{
+      color:#00f5ff;
+    }
+
+    /* Hero Section */
+    .hero{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:60px;
+      position:relative;
+    }
+
+    .hero-text{
+      flex:1;
+      animation:slideLeft 1s ease forwards;
+    }
+
+    .hero-text h1{
+      font-size:4rem;
+      line-height:1.2;
+      margin-bottom:20px;
+    }
+
+    .hero-text h1 span{
+      color:#00f5ff;
+      text-shadow:0 0 20px #00f5ff;
+    }
+
+    .hero-text h3{
+      font-size:1.5rem;
+      color:#a0a0a0;
+      margin-bottom:20px;
+    }
+
+    .hero-text p{
+      font-size:1rem;
+      line-height:1.8;
+      color:#d6d6d6;
+      margin-bottom:30px;
+      max-width:700px;
+    }
+
+    .btn-group{
+      display:flex;
+      gap:20px;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      padding:14px 30px;
+      border-radius:40px;
+      border:none;
+      background:#00f5ff;
+      color:#050816;
+      font-weight:600;
+      cursor:pointer;
+      text-decoration:none;
+      transition:0.4s ease;
+      box-shadow:0 0 20px #00f5ff;
+    }
+
+    .btn:hover{
+      transform:translateY(-5px) scale(1.05);
+      box-shadow:0 0 40px #00f5ff;
+    }
+
+    .outline{
+      background:transparent;
+      color:#fff;
+      border:2px solid #00f5ff;
+    }
+
+    .outline:hover{
+      background:#00f5ff;
+      color:#050816;
+    }
+
+    .hero-image{
+      flex:1;
+      display:flex;
+      justify-content:center;
+      animation:float 4s ease-in-out infinite;
+    }
+
+    .circle{
+      width:350px;
+      height:350px;
+      border-radius:50%;
+      background:linear-gradient(135deg,#00f5ff,#7f5af0);
+      padding:8px;
+      box-shadow:0 0 40px rgba(0,245,255,0.5);
+    }
+
+    .circle-inner{
+      width:100%;
+      height:100%;
+      border-radius:50%;
+      background:#111827;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:7rem;
+      color:#00f5ff;
+      font-weight:700;
+    }
+
+    /* Section Titles */
+    .title{
+      text-align:center;
+      font-size:3rem;
+      margin-bottom:70px;
+      position:relative;
+    }
+
+    .title span{
+      color:#00f5ff;
+    }
+
+    .title::after{
+      content:'';
+      position:absolute;
+      width:120px;
+      height:4px;
+      background:#00f5ff;
+      left:50%;
+      transform:translateX(-50%);
+      bottom:-10px;
+      border-radius:10px;
+    }
+
+    /* About */
+    .about-container{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:40px;
+      align-items:center;
+    }
+
+    .glass-card{
+      background:rgba(255,255,255,0.05);
+      border:1px solid rgba(255,255,255,0.08);
+      border-radius:25px;
+      padding:40px;
+      backdrop-filter:blur(10px);
+      transition:0.4s ease;
+    }
+
+    .glass-card:hover{
+      transform:translateY(-10px);
+      border-color:#00f5ff;
+      box-shadow:0 0 30px rgba(0,245,255,0.2);
+    }
+
+    .glass-card h3{
+      font-size:1.8rem;
+      margin-bottom:20px;
+      color:#00f5ff;
+    }
+
+    .glass-card p{
+      color:#d4d4d4;
+      line-height:1.9;
+    }
+
+    /* Skills */
+    .skills-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:25px;
+    }
+
+    .skill-box{
+      background:#111827;
+      border:1px solid rgba(255,255,255,0.06);
+      border-radius:20px;
+      padding:35px;
+      text-align:center;
+      transition:0.4s;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .skill-box::before{
+      content:'';
+      position:absolute;
+      top:-100%;
+      left:0;
+      width:100%;
+      height:100%;
+      background:linear-gradient(180deg,transparent,#00f5ff55,transparent);
+      transition:0.6s;
+    }
+
+    .skill-box:hover::before{
+      top:100%;
+    }
+
+    .skill-box:hover{
+      transform:translateY(-10px);
+      border-color:#00f5ff;
+      box-shadow:0 0 30px rgba(0,245,255,0.25);
+    }
+
+    .skill-box h4{
+      font-size:1.4rem;
+      margin-bottom:10px;
+      color:#00f5ff;
+    }
+
+    .skill-box p{
+      color:#cfcfcf;
+    }
+
+    /* Projects */
+    .project-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:30px;
+    }
+
+    .project-card{
+      background:#0f172a;
+      border-radius:25px;
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,0.07);
+      transition:0.4s ease;
+      position:relative;
+    }
+
+    .project-card:hover{
+      transform:translateY(-12px);
+      box-shadow:0 0 35px rgba(0,245,255,0.25);
+      border-color:#00f5ff;
+    }
+
+    .project-top{
+      height:220px;
+      background:linear-gradient(135deg,#7f5af0,#00f5ff);
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      font-size:3rem;
+      font-weight:700;
+      color:#050816;
+    }
+
+    .project-content{
+      padding:30px;
+    }
+
+    .project-content h3{
+      margin-bottom:15px;
+      color:#00f5ff;
+    }
+
+    .project-content p{
+      color:#d0d0d0;
+      line-height:1.7;
+      margin-bottom:20px;
+    }
+
+    /* Contact */
+    .contact-container{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:40px;
+    }
+
+    .contact-box{
+      background:#111827;
+      border-radius:25px;
+      padding:40px;
+      border:1px solid rgba(255,255,255,0.08);
+    }
+
+    .contact-box h3{
+      color:#00f5ff;
+      margin-bottom:20px;
+      font-size:1.8rem;
+    }
+
+    .contact-box p{
+      line-height:2;
+      color:#d6d6d6;
+    }
+
+    form{
+      display:flex;
+      flex-direction:column;
+      gap:20px;
+    }
+
+    input, textarea{
+      padding:16px;
+      border:none;
+      border-radius:14px;
+      background:#1e293b;
+      color:white;
+      font-size:1rem;
+      outline:none;
+      border:1px solid transparent;
+      transition:0.3s;
+    }
+
+    input:focus, textarea:focus{
+      border-color:#00f5ff;
+      box-shadow:0 0 10px rgba(0,245,255,0.4);
+    }
+
+    textarea{
+      resize:none;
+      height:150px;
+    }
+
+    footer{
+      padding:30px;
+      text-align:center;
+      border-top:1px solid rgba(255,255,255,0.08);
+      color:#a0a0a0;
+      background:#030712;
+    }
+
+    /* Animations */
+    @keyframes slideLeft{
+      from{
+        opacity:0;
+        transform:translateX(-50px);
+      }
+      to{
+        opacity:1;
+        transform:translateX(0);
+      }
+    }
+
+    @keyframes float{
+      0%{
+        transform:translateY(0px);
+      }
+      50%{
+        transform:translateY(-20px);
+      }
+      100%{
+        transform:translateY(0px);
+      }
+    }
+
+    .hidden{
+      opacity:0;
+      transform:translateY(60px);
+      transition:all 1s ease;
+    }
+
+    .show{
+      opacity:1;
+      transform:translateY(0);
+    }
+
+    /* Responsive */
+    @media(max-width:900px){
+      .hero{
+        flex-direction:column-reverse;
+        text-align:center;
+      }
+
+      .hero-text h1{
+        font-size:3rem;
+      }
+
+      .btn-group{
+        justify-content:center;
+      }
+
+      nav{
+        flex-direction:column;
+        gap:15px;
+      }
+
+      nav ul{
+        gap:15px;
+        flex-wrap:wrap;
+        justify-content:center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <h2>Vivek Mali</h2>
+
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="hero-text">
+      <h1>Hello, I'm <span>Vivek Mali</span></h1>
+      <h3>Assistant Professor | Mathematics | Programmer</h3>
+
+      <p>
+        I am an Assistant Professor at Geetanjali Institute, Udaipur,
+        passionate about Mathematics, Programming, and Data Visualization.
+        I specialize in C, C++, Python, and analytical problem solving.
+        I enjoy creating innovative projects, teaching complex concepts,
+        and building practical solutions through technology.
+      </p>
+
+      <div class="btn-group">
+        <a href="#projects" class="btn">View Projects</a>
+        <a href="#contact" class="btn outline">Hire Me</a>
+      </div>
+    </div>
+
+    <div class="hero-image">
+      <div class="circle">
+        <div class="circle-inner">VM</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <h2 class="title hidden">About <span>Me</span></h2>
+
+    <div class="about-container">
+      <div class="glass-card hidden">
+        <h3>Professional Background</h3>
+
+        <p>
+          Currently serving as an Assistant Professor in Mathematics at
+          Geetanjali Institute, Udaipur. I have experience in teaching,
+          mentoring students, and integrating programming concepts with
+          mathematical applications.
+        </p>
+      </div>
+
+      <div class="glass-card hidden">
+        <h3>What I Do</h3>
+
+        <p>
+          I work on programming projects using C, C++, and Python.
+          I also explore data visualization libraries and computational
+          problem solving techniques to create impactful educational and
+          analytical solutions.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills">
+    <h2 class="title hidden">My <span>Skills</span></h2>
+
+    <div class="skills-grid">
+      <div class="skill-box hidden">
+        <h4>Mathematics</h4>
+        <p>Advanced mathematical concepts, analytical reasoning, and teaching.</p>
+      </div>
+
+      <div class="skill-box hidden">
+        <h4>C Language</h4>
+        <p>Strong understanding of logic building, data structures, and algorithms.</p>
+      </div>
+
+      <div class="skill-box hidden">
+        <h4>C++</h4>
+        <p>Object-oriented programming, problem solving, and application development.</p>
+      </div>
+
+      <div class="skill-box hidden">
+        <h4>Python</h4>
+        <p>Automation, scripting, data analysis, and visualization projects.</p>
+      </div>
+
+      <div class="skill-box hidden">
+        <h4>Data Visualization</h4>
+        <p>Creating visual insights using Python libraries and analytics tools.</p>
+      </div>
+
+      <div class="skill-box hidden">
+        <h4>Teaching & Mentoring</h4>
+        <p>Helping students learn technical concepts in a practical way.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects">
+    <h2 class="title hidden">Featured <span>Projects</span></h2>
+
+    <div class="project-grid">
+      <div class="project-card hidden">
+        <div class="project-top">01</div>
+
+        <div class="project-content">
+          <h3>Data Visualization Dashboard</h3>
+          <p>
+            Developed a Python-based visualization dashboard using data
+            analysis libraries to generate graphical insights and reports.
+          </p>
+
+          <a href="#" class="btn">Read More</a>
+        </div>
+      </div>
+
+      <div class="project-card hidden">
+        <div class="project-top">02</div>
+
+        <div class="project-content">
+          <h3>Mathematics Learning System</h3>
+          <p>
+            Designed an educational platform focused on simplifying complex
+            mathematics topics through interactive programming concepts.
+          </p>
+
+          <a href="#" class="btn">Read More</a>
+        </div>
+      </div>
+
+      <div class="project-card hidden">
+        <div class="project-top">03</div>
+
+        <div class="project-content">
+          <h3>Programming Practice Modules</h3>
+          <p>
+            Created coding modules for students covering C, C++, and Python
+            fundamentals with problem-solving approaches.
+          </p>
+
+          <a href="#" class="btn">Read More</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <h2 class="title hidden">Contact <span>Me</span></h2>
+
+    <div class="contact-container">
+      <div class="contact-box hidden">
+        <h3>Let's Connect</h3>
+
+        <p>
+          <strong>Name:</strong> Vivek Mali <br>
+          <strong>Profession:</strong> Assistant Professor <br>
+          <strong>Institute:</strong> Geetanjali Institute, Udaipur <br>
+          <strong>Skills:</strong> Mathematics, C, C++, Python, Data Visualization
+        </p>
+      </div>
+
+      <div class="contact-box hidden">
+        <form>
+          <input type="text" placeholder="Your Name" required>
+          <input type="email" placeholder="Your Email" required>
+          <textarea placeholder="Your Message"></textarea>
+          <button class="btn">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 Vivek Mali | Portfolio Website
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries)=>{
+      entries.forEach((entry)=>{
+        if(entry.isIntersecting){
+          entry.target.classList.add('show');
+        }
+      });
+    });
+
+    const hiddenElements = document.querySelectorAll('.hidden');
+    hiddenElements.forEach((el)=>observer.observe(el));
+  </script>
+
+</body>
+</html>
